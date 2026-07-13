@@ -1,0 +1,34 @@
+# Ollama 配置
+ollama:
+  host: "http://192.168.0.106"  # Mac 的内网 IP
+  port: 11434
+  model: "deepseek-r1:latest"
+  temperature: 0.7
+  timeout: 60
+
+# LangChain 配置
+langchain:
+  streaming: true
+  max_tokens: 2048
+  top_p: 0.9
+
+# 对话配置
+chat:
+  system_prompt: "你是一个乐于助人的AI助手。"
+  session_id: "default-session"
+  max_history: 10
+
+# 日志配置
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/ollama.log"
+  # 新增配置
+  rotation: "daily"        # daily: 按天, size: 按大小, none: 不切割
+  backup_count: 30         # 保留天数
+  date_format: "%Y%m%d"    # 日期格式
+  max_bytes: 10485760     # 10MB（按大小切割时使用）
+
+discord:
+  bot_token: ""
+  command_prefix: "/"
